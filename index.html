@@ -82,7 +82,7 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
 /* photo frames: 넘치는 확대를 가린다 */
 .ph{overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
 .ph img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
-.about-fig .ph{aspect-ratio:1/1}
+.about-fig .ph{aspect-ratio:16/10}
 .motion .ph img{will-change:transform}
 
 /* proof */
@@ -138,12 +138,12 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
 
 /* about */
 .about{padding:clamp(96px,15vh,160px) 0 clamp(96px,15vh,160px)}
-.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto 1fr}
-.about-fig{grid-column:1/span 5;grid-row:1/span 2}
-.about-head,.about-body{grid-column:7/span 6}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto auto auto}
+.about-fig{grid-column:1/-1;grid-row:2;margin:36px 0 8px}  /* 12-19 대표: 방 사진을 넓게 */
+.about-head{grid-column:1/-1}.about-body{grid-column:1/span 7}
 .about-head{grid-row:1}
 .about-head .label{margin-bottom:18px}
-.about-body{grid-row:2;margin-top:28px}
+.about-body{grid-row:3;margin-top:40px}
 .about-body .lead{margin-bottom:14px;max-width:46ch}
 .about-body>p:not(.lead){color:var(--ink-2);max-width:46ch;font-size:16.5px}
 .records{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -282,7 +282,7 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
         <h2 class="h2">Robotics education</h2><p class="svc-sub">Kits · Courses · Advisory</p>
       </header>
       <figure class="svc-fig" data-r>
-        <div class="ph" data-z><img src="assets/img/edu_camp.jpg" width="870" height="652" alt="Three small grey robots built for a robot camp, standing on a workbench" loading="lazy" decoding="async"></div>
+        <div class="ph" data-z><img src="assets/img/edu_camp.jpg" width="1080" height="810" alt="Three small grey robots built for a robot camp, standing on a workbench" loading="lazy" decoding="async"></div>
         <figcaption>Three of the camp robots, 2026.</figcaption>
       </figure>
       <div class="svc-body" data-r style="--d:.12s">
@@ -338,7 +338,7 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
       <h2 class="h2">Gyujeong Song</h2>
     </header>
     <figure class="about-fig" data-r>
-      <div class="ph" data-z><img src="assets/img/lab_room.jpg" width="470" height="470" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" loading="lazy" decoding="async"></div>
+      <div class="ph" data-z><img src="assets/img/lab_room.jpg" width="1600" height="1007" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" loading="lazy" decoding="async"></div>
       <figcaption>The studio: a CAD desk, two 3D printers, and a mobile robot on the floor.</figcaption>
     </figure>
     <div class="about-body" data-r style="--d:.12s">
