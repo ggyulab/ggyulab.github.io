@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GGyu Lab — Exhibition scale models, robots, and robotics education</title>
+<meta name="description" content="A small studio in Korea that designs and builds exhibition scale models and robots, and teaches robotics on real robots.">
+<meta property="og:title" content="GGyu Lab">
+<meta property="og:description" content="A small studio in Korea that designs and builds exhibition scale models and robots, and teaches robotics on real robots.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F8F8F2">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<style>
+@font-face{font-family:'Newsreader';src:url(assets/fonts/Newsreader.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url(assets/fonts/InstrumentSans.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+:root{
+  --paper:#F8F8F2; --paper-2:#EEEFE7; --ink:#17282A; --ink-2:#4B5958; --ink-3:#66716F; --line:#D9DCD3;
+  --green:#4E7A33; --green-dk:#3E6328; --green-hi:#93BE71;
+  --serif:'Instrument Sans',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;  /* 12-18 대표: 제목 D(산세리프 600) */
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --gut:clamp(20px,3.9vw,56px); --max:1440px; --col-gap:24px;
+  --ease:cubic-bezier(.16,1,.3,1); --nav:72px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.motion{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:600}
+figure{margin:0}
+::selection{background:var(--green-hi);color:var(--ink)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.bd{display:none}
+.nw{white-space:nowrap}
+@media (min-width:861px){.bd{display:inline}}
+
+/* type */
+.h1{font:600 clamp(36px,4.15vw,60px)/1.06 var(--serif);letter-spacing:-.025em;max-width:22ch}
+@media (min-width:861px){.h1{max-width:none}}
+.h2{font:600 clamp(32px,2.95vw,42px)/1.08 var(--serif);letter-spacing:-.02em}
+.h3{font:600 clamp(22px,1.75vw,26px)/1.2 var(--serif);letter-spacing:-.012em}
+.label,.num,.svc-sub,.card-tag{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.label{color:var(--ink-2)}
+.num{color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.lead{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:var(--ink)}
+figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:62ch}
+
+/* button */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--paper);text-decoration:none;
+  font:500 15px/1 var(--sans);letter-spacing:.01em;padding:16px 22px;border-radius:2px;
+  transition:background .3s var(--ease)}
+.btn:hover{background:var(--green-dk)}
+.btn-sm{padding:11px 16px;font-size:14px}
+.btn-lg{padding:19px 28px;font-size:16px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);
+  transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(248,248,242,.88);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom-color:var(--line)}
+.nav-row{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo img{height:21px;width:auto}
+.nav-links{display:flex;gap:36px}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--ink-2);transition:color .3s}
+.nav-links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-top:calc(var(--nav) + clamp(28px,6vh,64px))}
+.hero-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);margin-top:clamp(28px,4.5vh,44px)}
+.hero-side{grid-column:1/span 4;align-self:start;padding-top:4px}
+.hero-sub{font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:var(--ink-2);max-width:34ch;margin-bottom:28px}
+.hero-fig{grid-column:6/span 7}
+
+/* photo frames: 넘치는 확대를 가린다 */
+.ph{overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.about-fig .ph{aspect-ratio:1/1}
+.motion .ph img{will-change:transform}
+
+/* proof */
+.proof{margin-top:clamp(72px,11vh,120px)}
+.proof .wrap>p{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,5.5vh,56px) 0}
+.proof-t{font:600 clamp(24px,2.35vw,34px)/1.3 var(--serif);letter-spacing:-.008em;max-width:none}
+.proof-t{text-wrap:balance}
+
+/* services */
+.svc{padding-top:clamp(72px,11vh,128px)}
+.sec-label{margin-bottom:clamp(36px,6vh,64px)}
+.svc-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto 1fr;
+  margin-bottom:clamp(88px,15vh,160px)}
+.svc-row[data-side=l] .svc-fig{grid-column:1/span 6;grid-row:1/span 2}
+.svc-row[data-side=l] .svc-head,.svc-row[data-side=l] .svc-body{grid-column:8/span 5}
+.svc-row[data-side=r] .svc-fig{grid-column:7/span 6;grid-row:1/span 2}
+.svc-row[data-side=r] .svc-head,.svc-row[data-side=r] .svc-body{grid-column:1/span 5}
+.svc-head{grid-row:1;padding-top:4px}
+.svc-head .num{display:block;margin-bottom:18px}
+.svc-sub{margin-top:14px;color:var(--ink-2)}
+.svc-body{grid-row:2;margin-top:28px;max-width:46ch}
+.svc-body p+p{margin-top:12px}
+.svc-body p:not(.lead){color:var(--ink-2);font-size:16.5px}
+.svc-body .lead{margin-bottom:16px}
+.svc-list{margin:22px 0 0;border-top:1px solid var(--line)}
+.svc-list div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.svc-list dt{font:500 12px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.svc-list dd{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid var(--line);
+  padding:clamp(36px,5.5vh,52px) 0 clamp(88px,14vh,140px)}
+.cta-t{font:600 clamp(24px,2.35vw,34px)/1.25 var(--serif);letter-spacing:-.008em}
+
+/* work */
+.work{background:var(--paper-2)}
+.work-pin{padding:clamp(72px,11vh,120px) 0}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4.5vh,48px)}
+.work-head .label{margin-bottom:14px}
+.work-head h2{white-space:nowrap}
+.work-count{white-space:nowrap}
+.work-meter{display:none;align-items:center;gap:16px;font:500 12px/1 var(--sans);letter-spacing:.12em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.work-bar{position:relative;display:block;width:120px;height:1px;background:var(--line)}
+.work-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(.333)}
+.work-track{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--col-gap);max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.card-tag{margin-top:18px;color:var(--ink-3)}
+.card .h3{margin-top:10px}
+.card-text{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:58ch}
+/* 데스크톱 + 움직임: 세로 스크롤로 가로 넘김 (JS 가 .pinned 를 붙임) */
+.work.pinned .work-pin{position:sticky;top:0;height:100vh;padding:var(--nav) 0 0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.work.pinned .work-meter{display:flex}
+.work.pinned .work-head{width:100%}
+.work.pinned .work-track{display:flex;gap:40px;max-width:none;width:max-content;margin:0;will-change:transform}
+.work.pinned .card{flex:none;width:var(--cw,640px)}
+
+/* about */
+.about{padding:clamp(96px,15vh,160px) 0 clamp(96px,15vh,160px)}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto 1fr}
+.about-fig{grid-column:1/span 5;grid-row:1/span 2}
+.about-head,.about-body{grid-column:7/span 6}
+.about-head{grid-row:1}
+.about-head .label{margin-bottom:18px}
+.about-body{grid-row:2;margin-top:28px}
+.about-body .lead{margin-bottom:14px;max-width:46ch}
+.about-body>p:not(.lead){color:var(--ink-2);max-width:46ch;font-size:16.5px}
+.records{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.records li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink-2)}
+.records .yr{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* contact (잉크 바탕은 여기 한 곳) */
+.contact{background:var(--ink);color:var(--paper);padding-top:clamp(96px,16vh,168px)}
+.contact .label{color:var(--green-hi)}
+.h-contact{margin-top:22px;font:600 clamp(42px,5.4vw,78px)/1.02 var(--serif);letter-spacing:-.03em;max-width:16ch}
+.contact-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);margin-top:clamp(40px,6vh,64px);align-items:end}
+.contact-text{grid-column:1/span 6}
+.contact-text p{color:rgba(248,248,242,.78);font-size:clamp(17px,1.3vw,19px);line-height:1.55;max-width:48ch}
+.contact-text p+p{margin-top:14px}
+.contact-act{grid-column:8/span 5;justify-self:end;text-align:right}
+.contact-small{margin-top:18px;font-size:14px;color:rgba(248,248,242,.66)}
+.contact-small a{text-decoration:none;border-bottom:1px solid rgba(248,248,242,.28);transition:border-color .3s}
+.contact-small a:hover{border-bottom-color:var(--green-hi)}
+.foot{margin-top:clamp(96px,15vh,160px);border-top:1px solid rgba(248,248,242,.12)}
+.foot-row{display:flex;align-items:center;gap:28px;padding-top:28px;padding-bottom:36px;font-size:13px;color:rgba(248,248,242,.6)}
+.foot-row img{height:17px;width:auto}
+.foot-row span:last-child{margin-left:auto}
+
+/* 나타남 · 확대 */
+.motion [data-r]{opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.3s var(--ease) var(--d,0s)}
+.motion [data-r].in{opacity:1;transform:none}
+
+/* phone */
+@media (max-width:860px){
+  :root{--nav:60px;--col-gap:16px}
+  body{font-size:16px}
+  .nav-links{display:none}
+  .logo img{height:18px}
+  .btn-sm{padding:10px 14px;font-size:13.5px}
+  .hero-row,.svc-row,.about-grid,.contact-row{display:block}
+  .hero-sub{margin-bottom:24px}
+  .hero-fig{margin-top:36px}
+  .svc-head{margin-bottom:24px}
+  .svc-head .num{margin-bottom:14px}
+  .svc-body{margin-top:22px}
+  .svc-row{margin-bottom:88px}
+  .cta-band{display:block;padding-bottom:88px;border-top:0}
+  .cta-t{margin-bottom:24px}
+  .work-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--gut);scroll-padding:0 var(--gut);
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+  .work-track::-webkit-scrollbar{display:none}
+  .card{flex:none;width:82vw;scroll-snap-align:start}
+  .work-meter{display:flex}
+  .work-head{align-items:flex-end}
+  .about-head{margin-bottom:24px}
+  .about-body{margin-top:24px}
+  .records li{grid-template-columns:48px 1fr;gap:12px}
+  .svc-list div{grid-template-columns:1fr;gap:4px}
+  .work-bar{width:64px}
+  .contact-act{text-align:left;justify-self:start;margin-top:36px}
+  .foot-row{flex-wrap:wrap;gap:12px 20px}
+  .foot-row span:nth-child(2){flex-basis:100%;order:3}
+  .foot-row span:last-child{margin-left:auto}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#services">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a class="logo" href="#top" aria-label="GGyu Lab, back to top"><img src="assets/logo_light.png" width="468" height="96" alt="GGyu Lab"></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
+    </nav>
+    <a class="btn btn-sm" href="#contact">Request a quote</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1 class="h1" data-r>Robots, and scale models <br class="bd">of the ones too big for a trade-show booth</h1>
+    <div class="hero-row">
+      <div class="hero-side" data-r style="--d:.15s">
+        <p class="hero-sub">A small studio in Korea for exhibition scale models, robot design and build, and robotics education.</p>
+        <a class="btn" href="#contact">Request a quote</a>
+      </div>
+      <figure class="hero-fig" data-r style="--d:.25s">
+        <div class="ph" data-z="hero"><img src="assets/img/model_carrier.jpg" width="660" height="495" alt="1:8 scale model of a grey heavy-load transport robot, with a worker figure in a hard hat and safety vest beside it" fetchpriority="high" decoding="async"></div>
+        <figcaption>Heavy-load transport robot and worker figure, both at 1:8. Made for a robotics company, <span class="nw">K-DEX</span> 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Track record">
+  <div class="wrap">
+    <p class="proof-t" data-r>One robotics company, three commissions in 2026: a housing for its autonomous robot, then 1:8 models for Robot World and <span class="nw">K-DEX</span>.</p>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="wrap">
+    <p class="label sec-label" data-r>Services</p>
+
+    <article class="svc-row svc-1" data-side="l">
+      <header class="svc-head" data-r>
+        <span class="num">01</span>
+        <h2 class="h2">Exhibition scale models</h2>
+      </header>
+      <figure class="svc-fig" data-r>
+        <div class="ph" data-z><img src="assets/img/model_forklift.jpg" width="440" height="330" alt="Yellow 1:8 driverless forklift model on a blue exhibition table" loading="lazy" decoding="async"></div>
+        <figcaption>Driverless forklift, 1:8, Robot World 2026. Designed as separate printed parts, from the lift rail and forks to the beacon light.</figcaption>
+      </figure>
+      <div class="svc-body" data-r style="--d:.12s">
+        <p class="lead">When the real machine can’t come to the booth, a scale model can.</p><p>Send drawings or photos. I model it in 3D, and you approve the render before anything is printed.</p><p>Then it’s printed in parts, sanded, painted, and delivered assembled.</p>
+      </div>
+    </article>
+    <article class="svc-row svc-2" data-side="r">
+      <header class="svc-head" data-r>
+        <span class="num">02</span>
+        <h2 class="h2">Robot design &amp; build</h2>
+      </header>
+      <figure class="svc-fig" data-r>
+        <div class="ph" data-z><img src="assets/img/robot_amr.jpg" width="1000" height="750" alt="Laptop showing the mobile base in CAD, next to the printed yellow base being wired" loading="lazy" decoding="async"></div>
+        <figcaption>The base in CAD, and the printed base being wired. In progress, 2026.</figcaption>
+      </figure>
+      <div class="svc-body" data-r style="--d:.12s">
+        <p class="lead">Mobile robots, robot arms, and the housings that go around them.</p><p>The base in the photo is 300 × 300 mm and built to carry a robot arm. Its walls were modeled in CAD and printed.</p><p>Power comes from one battery, split into 19, 12, and 5 V, wired and soldered by hand.</p>
+      </div>
+    </article>
+    <article class="svc-row svc-3" data-side="l">
+      <header class="svc-head" data-r>
+        <span class="num">03</span>
+        <h2 class="h2">Robotics education</h2><p class="svc-sub">Kits · Courses · Advisory</p>
+      </header>
+      <figure class="svc-fig" data-r>
+        <div class="ph" data-z><img src="assets/img/edu_camp.jpg" width="870" height="652" alt="Three small grey robots built for a robot camp, standing on a workbench" loading="lazy" decoding="async"></div>
+        <figcaption>Three of the camp robots, 2026.</figcaption>
+      </figure>
+      <div class="svc-body" data-r style="--d:.12s">
+        <p class="lead">Taught on real robots, alternating theory with hands-on work.</p><dl class="svc-list"><div><dt>Kits</dt><dd>A camp robot that talks and moves its arms and legs on command. I designed its frame, circuits, and software.</dd></div><div><dt>Courses</dt><dd>A four-week, one-on-one robot arm course: coordinate frames, then inverse kinematics, then motor sizing, checked on a real arm each week.</dd></div><div><dt>Advisory</dt><dd>Help shaping a new robotics course: what to teach, in what order, on which hardware.</dd></div></dl>
+      </div>
+    </article>
+    <div class="cta-band" data-r>
+      <p class="cta-t">Drawings, photos, and a date are enough to start.</p>
+      <a class="btn" href="#contact">Request a quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="work-pin">
+    <div class="wrap work-head" data-r>
+      <div>
+        <p class="label">Work</p>
+        <h2 class="h2">Selected work</h2>
+      </div>
+      <div class="work-meter" aria-hidden="true">
+        <span class="work-count">01 / 03</span>
+        <span class="work-bar"><i></i></span>
+      </div>
+    </div>
+    <div class="work-track" data-r>
+        <article class="card">
+          <div class="ph" data-z><img src="assets/img/robot_housing.jpg" width="900" height="675" alt="Autonomous robot with a black-and-white printed housing and a lidar on top" loading="lazy" decoding="async"></div>
+          <p class="card-tag">For a robotics company · 2026</p>
+          <h3 class="h3">Housing for an autonomous robot</h3>
+          <p class="card-text">Only the black-and-white shell is my work; the robot is the client’s. It’s split so the lidar and cameras have a clear view and the panels come off for maintenance. Sanded, with a matte finish.</p>
+        </article>
+        <article class="card">
+          <div class="ph" data-z><img src="assets/img/arm_rig.jpg" width="720" height="540" alt="Two yellow robot arms clamped to the aluminum frame of the recording booth" loading="lazy" decoding="async"></div>
+          <p class="card-tag">In progress · 2026</p>
+          <h3 class="h3">Two-arm teleoperation rig</h3>
+          <p class="card-text">Built on <span class="nw">SO-ARM101</span> arms: two leader arms are moved by hand, two follower arms copy them, and three cameras record. The wrists and grippers are my own design, made to swap.</p>
+        </article>
+        <article class="card">
+          <div class="ph" data-z><img src="assets/img/arm_tools.jpg" width="1000" height="750" alt="Four swappable arm tools: a three-finger gripper, a pincer gripper, a parallel gripper, and a screwdriver" loading="lazy" decoding="async"></div>
+          <p class="card-tag">University team, team lead · 2025</p>
+          <h3 class="h3">Four swappable tools for a 6-axis arm</h3>
+          <p class="card-text">Three-finger, pincer, parallel, and screwdriver, all designed and 3D-printed. After reworking the gearbox from 25.6:1 to 97.7:1, the arm lifted 450 g, 1.8 times its 250 g target.</p>
+        </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <header class="about-head" data-r>
+      <p class="label">About</p>
+      <h2 class="h2">Gyujeong Song</h2>
+    </header>
+    <figure class="about-fig" data-r>
+      <div class="ph" data-z><img src="assets/img/lab_room.jpg" width="470" height="470" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" loading="lazy" decoding="async"></div>
+      <figcaption>The studio: a CAD desk, two 3D printers, and a mobile robot on the floor.</figcaption>
+    </figure>
+    <div class="about-body" data-r style="--d:.12s">
+      <p class="lead">I’m an engineer at a Physical AI robotics company. I studied mechanical and electronics engineering at Hansung University.</p>
+      <p>I set up GGyu Lab to build robots end to end: mechanical design, 3D printing, circuits, and AI.</p>
+      <ul class="records"><li><span class="yr">2026</span><span>Finalist, one of 25 teams — national robotics project competition</span></li><li><span class="yr">2026</span><span>First prize, PinkLAB ROS2 Bootcamp — robot arm team lead</span></li><li><span class="yr">2025</span><span>Honorable mention, Korean Society for Precision Engineering (KSPE) Creative Design Competition — 6-axis arm with a self-designed 50:1 harmonic drive, team lead</span></li><li><span class="yr">2025</span><span>First prize, Hansung University Capstone Design — industrial robot arm, team lead</span></li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="label" data-r>Contact</p>
+    <h2 class="h-contact" data-r>Collaboration is always welcome.</h2>
+    <div class="contact-row" data-r style="--d:.12s">
+      <div class="contact-text">
+        <p>Need a model for a show, a robot built, or a robotics class? Send drawings or photos and your date, and I’d be glad to put together a quote.</p>
+        <p>If you’d simply like to build something together, I’d be glad to hear from you too.</p>
+      </div>
+      <div class="contact-act">
+        <a class="btn btn-lg" href="mailto:songgyujeong09@gmail.com?subject=GGyu%20Lab%20inquiry">Request a quote</a>
+        <p class="contact-small"><a href="mailto:songgyujeong09@gmail.com">songgyujeong09@gmail.com</a> · <a href="https://www.youtube.com/@GGyu_Lab" rel="noopener">YouTube @GGyu_Lab</a></p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <img src="assets/logo_dark.png" width="468" height="96" alt="GGyu Lab">
+      <span>Exhibition scale models · Robot design &amp; build · Robotics education</span>
+      <span>© 2026 GGyu Lab</span>
+    </div>
+  </footer>
+</section>
+<script>
+(function(){
+  var doc=document.documentElement, nav=document.getElementById('nav');
+  var motion=doc.classList.contains('motion');
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+
+  // 나타남: 화면에 들어오면 한 번만
+  if(motion && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+      {rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+  } else {
+    document.querySelectorAll('[data-r]').forEach(function(el){el.classList.add('in')});
+  }
+
+  // 만든 것: 데스크톱에서 세로 스크롤 → 가로 넘김
+  var work=document.querySelector('.work'), track=work.querySelector('.work-track'),
+      cards=track.querySelectorAll('.card'), count=work.querySelector('.work-count'),
+      bar=work.querySelector('.work-bar i'), wide=matchMedia('(min-width: 861px)'), travel=0;
+  function setMeter(p){
+    var n=cards.length, i=Math.round(p*(n-1))+1;
+    count.textContent=('0'+i).slice(-2)+' / '+('0'+n).slice(-2);
+    bar.style.transform='scaleX('+((1+p*(n-1))/n).toFixed(4)+')';
+  }
+  function layout(){
+    if(motion && wide.matches){
+      work.classList.add('pinned');
+      var cw=Math.min(innerWidth*0.46, (innerHeight-380)*4/3, 700);
+      work.style.setProperty('--cw', Math.max(380,cw)+'px');
+      var last=cards[cards.length-1], gut=parseFloat(getComputedStyle(track).paddingLeft)||0;
+      travel=Math.max(0, last.offsetLeft+last.offsetWidth+gut-innerWidth);
+      work.style.height=(innerHeight+travel)+'px';
+    } else {
+      work.classList.remove('pinned'); work.style.height=''; track.style.transform=''; travel=0;
+    }
+  }
+  track.addEventListener('scroll',function(){
+    if(work.classList.contains('pinned'))return;
+    var max=track.scrollWidth-track.clientWidth; setMeter(max>0?track.scrollLeft/max:0);
+  },{passive:true});
+
+  // 사진: 스크롤에 맞춰 천천히 확대 · 이동
+  var phs=[].slice.call(document.querySelectorAll('.ph[data-z]'));
+  function frame(){
+    ticking=false;
+    var vh=innerHeight, y=scrollY;
+    nav.classList.toggle('scrolled', y>8);
+    if(work.classList.contains('pinned')){
+      var r=work.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
+      track.style.transform='translate3d('+(-p*travel).toFixed(1)+'px,0,0)';
+      setMeter(p);
+    }
+    if(!motion)return;
+    for(var i=0;i<phs.length;i++){
+      var el=phs[i], b=el.getBoundingClientRect(), im=el.firstElementChild;
+      if(b.bottom<-80||b.top>vh+80||b.right<-80||b.left>innerWidth+80)continue;
+      var s,ty;
+      if(el.getAttribute('data-z')==='hero'){
+        var q=clamp(y/vh,0,1); s=1+0.05*q; ty=q*1.8;
+      } else {
+        var q2=clamp((vh-b.top)/(vh+b.height),0,1); s=1.07-0.04*q2; ty=(0.5-q2)*2.4;
+      }
+      im.style.transform='translate3d(0,'+ty.toFixed(2)+'%,0) scale('+s.toFixed(4)+')';
+    }
+  }
+  var ticking=false;
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){layout();req()});
+  if(wide.addEventListener)wide.addEventListener('change',function(){layout();req()});
+  layout(); frame();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();req()});
+})();
+</script>
+</body>
+</html>
