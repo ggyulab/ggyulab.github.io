@@ -25,15 +25,19 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<link rel="preload" href="assets/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('reveal');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 <style>
 @font-face{font-family:'Newsreader';src:url(assets/fonts/Newsreader.woff2) format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url(assets/fonts/InstrumentSans.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url(assets/fonts/JetBrainsMono.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
 :root{
   --paper:#F8F8F2; --paper-2:#EEEFE7; --ink:#17282A; --ink-2:#4B5958; --ink-3:#66716F; --line:#D9DCD3;
   --green:#4E7A33; --green-dk:#3E6328; --green-hi:#93BE71;
   --serif:'Instrument Sans',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;  /* 12-18 대표: 제목 D(산세리프 600) */
   --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;   /* 12-19 시안: 번호 · 태그 · 캡션 */
+  --line-2:#C6CBC1; --e2:cubic-bezier(.23,1,.32,1);
   --gut:clamp(20px,3.9vw,56px); --max:1440px; --col-gap:24px;
   --ease:cubic-bezier(.16,1,.3,1); --nav:72px;
 }
@@ -61,121 +65,137 @@ figure{margin:0}
 @media (min-width:861px){.h1{max-width:none}}
 .h2{font:600 clamp(32px,2.95vw,42px)/1.08 var(--serif);letter-spacing:-.02em}
 .h3{font:600 clamp(22px,1.75vw,26px)/1.2 var(--serif);letter-spacing:-.012em}
-.label,.num,.svc-sub,.card-tag{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.label,.num,.svc-sub,.card-tag,.proof-line,.step-n,.ann,.records .yr,.svc-list dt,.hero-cap{font:400 13px/1.45 var(--mono);letter-spacing:0;text-transform:none}
 .label{color:var(--ink-2)}
-.num{color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+.num{color:var(--green-dk);font-variant-numeric:tabular-nums}
 .lead{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:var(--ink)}
-figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:62ch}
+figcaption{margin-top:12px;font:400 13px/1.5 var(--mono);color:var(--ink-3);max-width:70ch}
 
-/* button */
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--paper);text-decoration:none;
+/* button: 잉크 바탕 + 종이색 글자 */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;
   font:500 15px/1 var(--sans);letter-spacing:.01em;padding:16px 22px;border-radius:2px;
-  transition:background .3s var(--ease)}
-.btn:hover{background:var(--green-dk)}
+  transition:background-color 160ms,transform 160ms var(--e2)}
+.btn:active{transform:scale(.97)}
 .btn-sm{padding:11px 16px;font-size:14px}
 .btn-lg{padding:19px 28px;font-size:16px}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--nav);
-  transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+  transition:background-color .2s var(--ease),border-color .2s var(--ease);border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(248,248,242,.88);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom-color:var(--line)}
 .nav-row{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo img{height:21px;width:auto}
 .nav-links{display:flex;gap:36px}
-.nav-links a{text-decoration:none;font-size:15px;color:var(--ink-2);transition:color .3s}
-.nav-links a:hover{color:var(--ink)}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--ink-2);transition:color .18s}
 .nav-end{display:flex;align-items:center;gap:18px}
 .lang{display:flex;align-items:center;font:500 13px/1 var(--sans)}
-.lang a{padding:7px 6px;text-decoration:none;color:var(--ink-3);transition:color .3s}
+.lang a{padding:7px 6px;text-decoration:none;color:var(--ink-3);transition:color .18s}
 .lang a+a{border-left:1px solid var(--line)}
-.lang a:hover,.lang a[aria-current]{color:var(--ink)}
-.lang a[aria-current]{font-weight:600}
+.lang a[aria-current]{color:var(--ink);font-weight:600}
 /* 12-19 한국어판: 한글은 Pretendard, 단어 중간에서 줄이 끊기지 않게 */
-html[lang=ko]{--serif:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--sans:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+html[lang=ko]{--serif:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--sans:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'JetBrains Mono','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',monospace}
 html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
-html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko] .svc-list dt{letter-spacing:.06em}
 
-/* hero */
+/* hero: 방 사진 가득 + 도면의 표제란 + 가는 선 주석 */
 .hero{padding-top:var(--nav)}
-.hero-full{position:relative;height:calc(100svh - var(--nav));min-height:540px;max-height:1040px;overflow:hidden;background:var(--ink)}
-.hero-full .ph{position:absolute;inset:0;aspect-ratio:auto;background:var(--ink)}
+.hero-full{position:relative;height:calc(100svh - var(--nav));min-height:540px;max-height:1040px;overflow:hidden;background:var(--paper-2)}
+.hero-full .ph{position:absolute;inset:0;aspect-ratio:auto}
 .hero-full .ph img{object-position:50% 46%}
-.hero-full::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(23,40,42,0) 28%,rgba(23,40,42,.5) 58%,rgba(23,40,42,.9) 100%)}
-.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(30px,6vh,64px)}
-.hero-in .h1{color:var(--paper)}
-.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:clamp(20px,3.2vh,34px)}
-.hero-sub{font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:rgba(248,248,242,.88);max-width:40ch;margin:0}
-.hero-cap{margin:clamp(18px,3vh,30px) 0 0;font-size:13px;color:rgba(248,248,242,.62)}
+.hero-ann{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-ann svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.hero-ann line{stroke:var(--ink);stroke-width:1}
+.hero-ann circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+.ann{position:absolute;background:var(--paper);border:1px solid var(--ink);padding:3px 8px;white-space:nowrap;color:var(--ink)}
+.ann[hidden]{display:none}
+.hero-in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:clamp(20px,4.5vh,44px);pointer-events:none}
+.plate{pointer-events:auto;width:min(100%,540px);background:var(--paper);border:1px solid var(--ink);display:flex;flex-direction:column}
+.plate>*{padding:16px 22px;margin:0}
+.plate>*+*{border-top:1px solid var(--ink)}
+.plate .h1{font-size:clamp(26px,2.4vw,34px);line-height:1.1;max-width:none;text-wrap:balance}
+.hero-sub{font-size:16px;line-height:1.5;color:var(--ink-2);margin:0 0 14px}
+.plate-row .btn{margin:0}
+.hero-cap{color:var(--ink-3);font-size:12.5px}
 
-/* photo frames: 넘치는 확대를 가린다 */
+/* photo frames */
 .ph{overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
 .ph img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
-.motion .ph img{will-change:transform}
+.motion .ph[data-z] img{will-change:transform}
 
 /* proof */
 .proof{margin-top:clamp(72px,11vh,120px)}
-.proof .wrap>p{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(36px,5.5vh,56px) 0}
-.proof-t{font:600 clamp(24px,2.35vw,34px)/1.3 var(--serif);letter-spacing:-.008em;max-width:none}
-.proof-t{text-wrap:balance}
+.proof-in{border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:clamp(36px,5.5vh,56px) 0}
+.proof-t{font:600 clamp(24px,2.35vw,34px)/1.3 var(--serif);letter-spacing:-.008em;max-width:none;text-wrap:balance}
+.proof-line{margin-top:22px;color:var(--ink-2);font-size:14px}
 
-/* services */
+/* services: 1번은 전폭, 2 · 3번은 아래 2열 */
 .svc{padding-top:clamp(72px,11vh,128px)}
-.sec-label{margin-bottom:clamp(36px,6vh,64px)}
-.svc-row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto 1fr;
-  margin-bottom:clamp(88px,15vh,160px)}
-.svc-row[data-side=l] .svc-fig{grid-column:1/span 6;grid-row:1/span 2}
-.svc-row[data-side=l] .svc-head,.svc-row[data-side=l] .svc-body{grid-column:8/span 5}
-.svc-row[data-side=r] .svc-fig{grid-column:7/span 6;grid-row:1/span 2}
-.svc-row[data-side=r] .svc-head,.svc-row[data-side=r] .svc-body{grid-column:1/span 5}
-.svc-head{grid-row:1;padding-top:4px}
-.svc-head .num{display:block;margin-bottom:18px}
-.svc-sub{margin-top:14px;color:var(--ink-2)}
-.svc-body{grid-row:2;margin-top:28px;max-width:46ch}
+.sec-label{margin-bottom:clamp(28px,4.5vh,48px)}
+.svc-1{margin-bottom:clamp(64px,10vh,112px)}
+.svc-1 .ph{aspect-ratio:16/9}
+.svc-1 .ph img{object-position:50% 75%}
+.svc-1 .svc-text{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);margin-top:clamp(28px,4vh,40px)}
+.svc-1 .svc-head{grid-column:1/span 5}
+.svc-1 .svc-body{grid-column:7/span 6;max-width:52ch}
+.svc-pair{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,4vw,64px)}
+.svc-pair .svc-text{margin-top:28px}
+.svc-pair .h2{font-size:clamp(26px,2.3vw,32px)}
+.svc-head .num{display:block;margin-bottom:12px}
+.svc-sub{margin-top:12px;color:var(--ink-2)}
+.svc-body{max-width:46ch}
+.svc-pair .svc-head{margin-bottom:20px}
 .svc-body p+p{margin-top:12px}
 .svc-body p:not(.lead){color:var(--ink-2);font-size:16.5px}
 .svc-body .lead{margin-bottom:16px}
-.svc-list{margin:22px 0 0;border-top:1px solid var(--line)}
-.svc-list div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.svc-list dt{font:500 12px/1.9 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.svc-list{margin:22px 0 0}
+.svc-list>div{position:relative;display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0}
+.svc-list dt{color:var(--ink);line-height:1.7}
 .svc-list dd{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
-.cta-band{display:flex;align-items:center;justify-content:space-between;gap:32px;border-top:1px solid var(--line);
-  padding:clamp(36px,5.5vh,52px) 0 clamp(88px,14vh,140px)}
-.cta-t{font:600 clamp(24px,2.35vw,34px)/1.25 var(--serif);letter-spacing:-.008em}
+/* 도면에 선을 긋듯: 구분선이 왼쪽에서 오른쪽으로 그어진다 */
+.svc-list>div::before,.records li::before,.svc-list>div:last-child::after,.records li:last-child::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line-2);transform-origin:left}
+.svc-list>div:last-child::after,.records li:last-child::after{top:auto;bottom:0}
+.motion .draw>*::before,.motion .draw>*::after{transform:scaleX(0);transition:transform 500ms var(--ease) calc(var(--i,0)*60ms)}
+.motion .draw.in>*::before,.motion .draw.in>*::after{transform:none}
+.cta-link{margin-top:clamp(56px,9vh,96px);border-top:1px solid var(--line-2);padding:clamp(28px,4.5vh,40px) 0 clamp(88px,14vh,140px)}
+.cta-link a{font:600 clamp(20px,1.9vw,26px)/1.3 var(--serif);letter-spacing:-.008em;text-decoration:none;
+  border-bottom:1px solid var(--green);padding-bottom:3px;transition:border-color .18s,color .18s}
+.cta-link a::after{content:" →";font-family:var(--mono);font-weight:400;color:var(--green-dk)}
 
-/* work */
+/* work: 세 의뢰를 한 줄기로 */
 .work{background:var(--paper-2)}
-.work-pin{padding:clamp(72px,11vh,120px) 0}
-.work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4.5vh,48px)}
+.work-in{padding:clamp(72px,11vh,120px) 0}
+.work-head{margin-bottom:clamp(36px,6vh,64px)}
 .work-head .label{margin-bottom:14px}
-.work-head h2{white-space:nowrap}
-.work-count{white-space:nowrap}
-.work-meter{display:none;align-items:center;gap:16px;font:500 12px/1 var(--sans);letter-spacing:.12em;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.work-bar{position:relative;display:block;width:120px;height:1px;background:var(--line)}
-.work-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(.333)}
-.work-track{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--col-gap);max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.card-tag{margin-top:18px;color:var(--ink-3)}
-.card .h3{margin-top:10px}
+.stem{list-style:none;margin:0;padding:0}
+.step{position:relative;display:grid;grid-template-columns:64px 1fr;padding-bottom:clamp(40px,6vh,64px)}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:34px;bottom:6px;width:1px;background:var(--ink)}
+.step-n{align-self:start;justify-self:start;width:44px;text-align:center;padding:3px 0;border:1px solid var(--ink);background:var(--paper-2);color:var(--green-dk);font-variant-numeric:tabular-nums}
+.step-body{display:grid;grid-template-columns:minmax(200px,260px) 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.step-3 .step-body{grid-template-columns:7fr 5fr}
+.step-2 .ph img{object-position:25% 60%}
+.step-text .h3{margin-top:0}
+.card-tag{color:var(--ink-3);margin-bottom:8px}
 .card-text{margin-top:10px;font-size:15.5px;line-height:1.55;color:var(--ink-2);max-width:58ch}
-/* 데스크톱 + 움직임: 세로 스크롤로 가로 넘김 (JS 가 .pinned 를 붙임) */
-.work.pinned .work-pin{position:sticky;top:0;height:100vh;padding:var(--nav) 0 0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.work.pinned .work-meter{display:flex}
-.work.pinned .work-head{width:100%}
-.work.pinned .work-track{display:flex;gap:40px;max-width:none;width:max-content;margin:0;will-change:transform}
-.work.pinned .card{flex:none;width:var(--cw,640px)}
+.more{margin-top:clamp(56px,9vh,96px);padding-top:clamp(32px,5vh,48px);border-top:1px solid var(--line-2);margin-left:64px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,48px)}
+.more .card{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start}
+.more .h3{font-size:19px}
+.more .card-text{font-size:14.5px}
 
 /* about */
 .about{padding:clamp(96px,15vh,160px) 0 clamp(96px,15vh,160px)}
-.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);grid-template-rows:auto auto auto}
-.about-head{grid-column:1/-1}.about-body{grid-column:1/span 7}
-.about-head{grid-row:1}
+.about-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--col-gap);align-items:start}
+.about-head{grid-column:1/span 6;grid-row:1}
+.about-body{grid-column:1/span 6;grid-row:2;margin-top:40px}
+.about-fig{grid-column:8/span 5;grid-row:1/span 2}
+.about-fig .ph{aspect-ratio:1/1}
+.about-fig img{object-position:70% 50%}
 .about-head .label{margin-bottom:18px}
-.about-body{grid-row:3;margin-top:40px}
 .about-body .lead{margin-bottom:14px;max-width:46ch}
 .about-body>p:not(.lead){color:var(--ink-2);max-width:46ch;font-size:16.5px}
-.records{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
-.records li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink-2)}
-.records .yr{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.records{list-style:none;margin:40px 0 0;padding:0}
+.records li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.records .yr{color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.7}
 
 /* contact (잉크 바탕은 여기 한 곳) */
 .contact{background:var(--ink);color:var(--paper);padding-top:clamp(96px,16vh,168px)}
@@ -187,8 +207,7 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 .contact-text p+p{margin-top:14px}
 .contact-act{grid-column:8/span 5;justify-self:end;text-align:right}
 .contact-small{margin-top:18px;font-size:14px;color:rgba(248,248,242,.66)}
-.contact-small a{text-decoration:none;border-bottom:1px solid rgba(248,248,242,.28);transition:border-color .3s}
-.contact-small a:hover{border-bottom-color:var(--green-hi)}
+.contact-small a{text-decoration:none;border-bottom:1px solid var(--green-hi);transition:border-color .18s,color .18s}
 /* 견적 폼 (12-19 GGY-24) — 잉크 바탕 위. 칸은 둥글기 2px(버튼과 같음) */
 .qf{margin-top:clamp(56px,8vh,88px);padding-top:clamp(40px,6vh,56px);border-top:1px solid rgba(248,248,242,.16);max-width:1000px;color-scheme:dark}
 .qf-label{margin:0 0 26px}
@@ -197,10 +216,10 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 .qf-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .qf-opt{position:relative;display:block;cursor:pointer}
 .qf-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.qf-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px;border:1px solid rgba(248,248,242,.22);border-radius:2px;transition:border-color .25s,background .25s}
+.qf-card{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 18px;border:1px solid rgba(248,248,242,.22);border-radius:2px;box-shadow:inset 0 0 0 1px transparent;transition:border-color 150ms,background-color 150ms,box-shadow 150ms,transform 160ms var(--e2)}
 .qf-card b{font-weight:600;font-size:15.5px;line-height:1.3;color:var(--paper)}
 .qf-card small{font-size:13px;line-height:1.4;color:rgba(248,248,242,.62)}
-.qf-opt:hover .qf-card{border-color:rgba(248,248,242,.5)}
+.qf-opt:active .qf-card{transform:scale(.98)}
 .qf-opt input:checked+.qf-card{border-color:var(--green-hi);background:rgba(147,190,113,.13);box-shadow:inset 0 0 0 1px var(--green-hi)}
 .qf-opt input:focus-visible+.qf-card{outline:2px solid var(--green-hi);outline-offset:3px}
 .qf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:30px}
@@ -209,11 +228,10 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 .qf-f em{font-style:normal;font-size:12.5px;color:rgba(248,248,242,.5);margin-left:4px}
 .qf-wide{grid-column:1/-1}
 .qf input:not([type=radio]):not([type=checkbox]),.qf textarea{width:100%;box-sizing:border-box;font:400 16px/1.45 var(--sans);color:var(--paper);
-  background:rgba(248,248,242,.05);border:1px solid rgba(248,248,242,.24);border-radius:2px;padding:13px 14px;transition:border-color .25s,background .25s}
+  background:rgba(248,248,242,.05);border:1px solid rgba(248,248,242,.24);border-radius:2px;padding:13px 14px;transition:border-color 150ms,background-color 150ms,box-shadow 150ms}
 .qf textarea{resize:vertical;min-height:140px}
 .qf ::placeholder{color:rgba(248,248,242,.4)}
-.qf input:hover,.qf textarea:hover{border-color:rgba(248,248,242,.42)}
-.qf input:focus,.qf textarea:focus{outline:none;border-color:var(--green-hi);background:rgba(248,248,242,.08)}
+.qf input:focus,.qf textarea:focus{outline:none;border-color:var(--green-hi);background:rgba(248,248,242,.08);box-shadow:0 0 0 3px rgba(147,190,113,.25)}
 .qf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .qf-agree{margin-top:24px;font-size:14px;color:rgba(248,248,242,.82)}
 .qf-agree label{display:inline-flex;gap:10px;align-items:flex-start;cursor:pointer}
@@ -222,9 +240,10 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 .qf-agree summary{cursor:pointer;color:rgba(248,248,242,.6);font-size:13px}
 .qf-agree details p{margin:8px 0 0;font-size:13px;line-height:1.6;color:rgba(248,248,242,.66);max-width:70ch}
 .qf-send{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
-.qf .btn{border:0;cursor:pointer}
+.qf .btn{border:0;cursor:pointer;background:var(--paper);color:var(--ink)}
 .qf .btn[disabled]{opacity:.6;cursor:wait}
-.qf-note{margin:0;font-size:14.5px;color:rgba(248,248,242,.78);max-width:56ch}
+.qf-note{margin:0;font-size:14.5px;color:rgba(248,248,242,.78);max-width:56ch;opacity:0;transform:translateY(4px);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.qf-note.show{opacity:1;transform:none}
 .qf-note.ok{color:var(--green-hi)}
 .qf-note a{color:inherit}
 .foot{margin-top:clamp(96px,15vh,160px);border-top:1px solid rgba(248,248,242,.12)}
@@ -232,10 +251,22 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 .foot-row img{height:17px;width:auto}
 .foot-row span:last-child{margin-left:auto}
 
-/* 나타남 · 확대 */
-.motion [data-r]{opacity:0;transform:translate3d(0,18px,0);
-  transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.3s var(--ease) var(--d,0s)}
-.motion [data-r].in{opacity:1;transform:none}
+/* 나타남: 사진과 카드에만 (opacity 500ms · transform 600ms · 12px) */
+.reveal [data-r]{opacity:0;transition:opacity 500ms var(--ease) var(--d,0s)}
+.reveal [data-r].in{opacity:1}
+.motion [data-r]{transform:translate3d(0,12px,0);transition:opacity 500ms var(--ease) var(--d,0s),transform 600ms var(--ease) var(--d,0s)}
+.motion [data-r].in{transform:none}
+
+/* hover 는 마우스가 있는 기기에서만 */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:#2D4143}
+  .qf .btn:hover{background:var(--paper-2)}
+  .nav-links a:hover,.lang a:hover{color:var(--ink)}
+  .cta-link a:hover{border-bottom-color:var(--green-dk)}
+  .contact-small a:hover{border-bottom-color:var(--paper)}
+  .qf-opt:hover .qf-card{border-color:rgba(248,248,242,.5)}
+  .qf input:hover,.qf textarea:hover{border-color:rgba(248,248,242,.42)}
+}
 
 /* phone */
 @media (max-width:860px){
@@ -245,27 +276,36 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
   .logo img{height:18px}
   .btn-sm{padding:10px 14px;font-size:13.5px}
   .nav-end{gap:8px}.lang{font-size:12.5px}.lang a{padding:7px 5px}
-  .svc-row,.about-grid,.contact-row{display:block}
-  .hero-row{display:block}.hero-full{height:calc(88svh - var(--nav))}.hero-full .ph img{object-position:38% 50%}
-  .hero-full::after{background:linear-gradient(180deg,rgba(23,40,42,0) 10%,rgba(23,40,42,.62) 38%,rgba(23,40,42,.93) 100%)}
-  .hero-sub{margin-bottom:24px}
-  .svc-head{margin-bottom:24px}
-  .svc-head .num{margin-bottom:14px}
-  .svc-body{margin-top:22px}
-  .svc-row{margin-bottom:88px}
-  .cta-band{display:block;padding-bottom:88px;border-top:0}
-  .cta-t{margin-bottom:24px}
-  .work-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:var(--gut);scroll-padding:0 var(--gut);
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
-  .work-track::-webkit-scrollbar{display:none}
-  .card{flex:none;width:82vw;scroll-snap-align:start}
-  .work-meter{display:flex}
-  .work-head{align-items:flex-end}
-  .about-head{margin-bottom:24px}
+  .about-grid,.contact-row{display:block}
+  .hero-ann{display:none}
+  .proof{margin-top:40px}
+  .hero-full{height:calc(88svh - var(--nav))}.hero-full .ph img{object-position:38% 50%}
+  .hero-in{padding-bottom:14px}
+  .plate{width:100%}
+  .plate>*{padding:12px 16px}
+  .plate .h1{font-size:26px}
+  .hero-sub{font-size:15px;margin-bottom:12px}
+  .hero-cap{font-size:12px}
+  .svc-1 .svc-text{display:block}
+  .svc-1 .ph{aspect-ratio:16/10}
+  .svc-1 .svc-body{margin-top:20px}
+  .svc-pair{display:block}
+  .svc-pair .svc-row+.svc-row{margin-top:64px}
+  .svc-list>div{grid-template-columns:1fr;gap:4px}
+  .cta-link{padding-bottom:88px}
+  .step{grid-template-columns:52px 1fr}
+  .step:not(:last-child)::after{left:17px}
+  .step-n{width:36px}
+  .step-body,.step-3 .step-body{display:block}
+  .step .ph{margin-bottom:16px}
+  .more{display:block;margin-left:0}
+  .more .card{display:block}
+  .more .card+.card{margin-top:36px}
+  .more .ph{margin-bottom:14px}
+  .about-fig{margin-top:40px}
   .about-body{margin-top:24px}
+  .about-head{margin-bottom:0}
   .records li{grid-template-columns:48px 1fr;gap:12px}
-  .svc-list div{grid-template-columns:1fr;gap:4px}
-  .work-bar{width:64px}
   .contact-act{text-align:left;justify-self:start;margin-top:28px}
   .qf-opts{grid-template-columns:1fr 1fr}
   .qf-card{padding:14px 14px}
@@ -276,9 +316,11 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
   .foot-row span:last-child{margin-left:auto}
 }
 
+/* 움직임 줄이기: 이동만 끄고 색 · 투명도 전환은 남긴다 */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
+  .qf-note{transform:none}
+  .btn:active,.qf-opt:active .qf-card{transform:none}
 }
 </style>
 </head>
@@ -300,135 +342,154 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
 <main>
 <section class="hero" id="top">
   <div class="hero-full">
-    <div class="ph" data-z="hero"><img src="assets/img/lab_room.jpg" width="1600" height="1007" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" fetchpriority="high" decoding="async"></div>
+    <div class="ph"><img src="assets/img/lab_room.jpg" width="1600" height="1007" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" fetchpriority="high" decoding="async"></div>
+    <div class="hero-ann" aria-hidden="true"><svg></svg><span class="ann" data-pts="190,445" data-dx="14" data-dy="-92" hidden>CAD desk</span><span class="ann" data-pts="578,205;737,210" data-dx="-34" data-dy="-52" hidden>3D printers ×2</span><span class="ann" data-pts="748,652" data-dx="58" data-dy="-6" hidden>mobile robot</span></div>
     <div class="hero-in wrap">
-      <h1 class="h1" data-r>Robots, and scale models <br class="bd">of the ones too big for a trade-show booth</h1>
-      <div class="hero-row" data-r style="--d:.15s">
-        <p class="hero-sub">A small studio in Korea for exhibition scale models, robot design and build, and robotics education.</p>
-        <a class="btn" href="#contact">Request a quote</a>
+      <div class="plate">
+        <h1 class="h1">Robots, and scale models <br class="bd">of the ones too big for a <span class="nw">trade-show</span> booth</h1>
+        <div class="plate-row">
+          <p class="hero-sub">A small studio in Korea for exhibition scale models, robot design and build, and robotics education.</p>
+          <a class="btn" href="#contact">Request a quote</a>
+        </div>
+        <p class="hero-cap">The studio, where the models and robots are designed, printed, and built.</p>
       </div>
-      <p class="hero-cap" data-r style="--d:.25s">The studio, where the models and robots are designed, printed, and built.</p>
     </div>
   </div>
 </section>
 
 <section class="proof" aria-label="Track record">
   <div class="wrap">
-    <p class="proof-t" data-r>A robotics company came back three times in 2026: a housing for its autonomous robot, then 1:8 models for Robot World and <span class="nw">K-DEX</span>.</p>
+    <div class="proof-in">
+      <p class="proof-t">A robotics company came back three times in 2026: a housing for its autonomous robot, then 1:8 models for Robot World and <span class="nw">K-DEX</span>.</p>
+      <p class="proof-line">housing → Robot World 1:8 → <span class="nw">K-DEX</span> 1:8 · 2026</p>
+    </div>
   </div>
 </section>
 
 <section class="svc" id="services">
   <div class="wrap">
-    <p class="label sec-label" data-r>Services</p>
+    <p class="label sec-label">Services</p>
 
-    <article class="svc-row svc-1" data-side="l">
-      <header class="svc-head" data-r>
-        <span class="num">01</span>
-        <h2 class="h2">Exhibition scale models</h2>
-      </header>
-      <figure class="svc-fig" data-r>
-        <div class="ph" data-z><img src="assets/img/model_forklift.jpg" width="440" height="330" alt="Yellow 1:8 driverless forklift model on a blue exhibition table" loading="lazy" decoding="async"></div>
+    <article class="svc-row svc-1">
+      <figure class="svc-fig" data-r style="--d:0s">
+        <div class="ph" data-z><img src="assets/img/model_forklift.jpg" width="658" height="370" alt="Yellow 1:8 driverless forklift model on a blue exhibition table" loading="lazy" decoding="async" style="object-position:84% 50%"></div>
         <figcaption>Driverless forklift at 1:8, made for a robotics company at Robot World 2026.</figcaption>
       </figure>
-      <div class="svc-body" data-r style="--d:.12s">
-        <p class="lead">When the real machine can’t come to the booth, a scale model can.</p><p>Send drawings or photos and your show date. You see and approve the 3D model first.</p><p>The finished model arrives painted and assembled.</p>
+      <div class="svc-text">
+        <header class="svc-head">
+          <span class="num">01</span>
+          <h2 class="h2">Exhibition scale models</h2>
+        </header>
+        <div class="svc-body">
+          <p class="lead">When the real machine can’t come to the booth, a scale model can.</p><p>Send drawings or photos and your show date. You see and approve the 3D model first.</p><p>The finished model arrives painted and assembled.</p>
+        </div>
       </div>
-    </article>
-    <article class="svc-row svc-2" data-side="r">
-      <header class="svc-head" data-r>
-        <span class="num">02</span>
-        <h2 class="h2">Robot design &amp; build</h2>
-      </header>
-      <figure class="svc-fig" data-r>
+    </article><div class="svc-pair">
+    <article class="svc-row svc-2">
+      <figure class="svc-fig" data-r style="--d:0s">
         <div class="ph" data-z><img src="assets/img/robot_amr.jpg" width="1200" height="900" alt="Laptop showing the mobile base in CAD, next to the printed yellow base being wired" loading="lazy" decoding="async"></div>
         <figcaption>The mobile robot, from CAD to the build. 2026.</figcaption>
       </figure>
-      <div class="svc-body" data-r style="--d:.12s">
-        <p class="lead">Robots built end to end, at home.</p><p>I designed and built a low-profile mobile robot on my own, from the frame to the wiring and software. It now works around the studio on a range of everyday tasks.</p><p>Robot arms and robot housings, too: designed, printed, assembled, and made to run.</p>
+      <div class="svc-text">
+        <header class="svc-head">
+          <span class="num">02</span>
+          <h2 class="h2">Robot design &amp; build</h2>
+        </header>
+        <div class="svc-body">
+          <p class="lead">Robots built end to end, at home.</p><p>I designed and built a low-profile mobile robot on my own, from the frame to the wiring and software. It now works around the studio on a range of everyday tasks.</p><p>Robot arms and robot housings, too: designed, printed, assembled, and made to run.</p>
+        </div>
       </div>
     </article>
-    <article class="svc-row svc-3" data-side="l">
-      <header class="svc-head" data-r>
-        <span class="num">03</span>
-        <h2 class="h2">Robotics education</h2><p class="svc-sub">Kits · Courses · Advisory</p>
-      </header>
-      <figure class="svc-fig" data-r>
+    <article class="svc-row svc-3">
+      <figure class="svc-fig" data-r style="--d:.06s">
         <div class="ph" data-z><img src="assets/img/edu_camp.jpg" width="1080" height="810" alt="Three small grey robots built for a robot camp, standing on a workbench" loading="lazy" decoding="async"></div>
         <figcaption>Three of the camp robots, 2026.</figcaption>
       </figure>
-      <div class="svc-body" data-r style="--d:.12s">
-        <p class="lead">Taught on real robots, alternating theory with hands-on work.</p><dl class="svc-list"><div><dt>Kits</dt><dd>Robots for camps and classrooms, designed and set up for you, like this camp robot that talks and moves on command.</dd></div><div><dt>Courses</dt><dd>Robot arm courses for people starting out with robots. Every lesson is checked on a real arm.</dd></div><div><dt>Advisory</dt><dd>Advice for schools and academies starting a robotics course: what to teach, and which robots to use.</dd></div></dl>
+      <div class="svc-text">
+        <header class="svc-head">
+          <span class="num">03</span>
+          <h2 class="h2">Robotics education</h2><p class="svc-sub">Kits · Courses · Advisory</p>
+        </header>
+        <div class="svc-body">
+          <p class="lead">Taught on real robots, alternating theory with hands-on work.</p><dl class="svc-list draw"><div style="--i:0"><dt>Kits</dt><dd>Robots for camps and classrooms, designed and set up for you, like this camp robot that talks and moves on command.</dd></div><div style="--i:1"><dt>Courses</dt><dd>Robot arm courses for people starting out with robots. Every lesson is checked on a real arm.</dd></div><div style="--i:2"><dt>Advisory</dt><dd>Advice for schools and academies starting a robotics course: what to teach, and which robots to use.</dd></div></dl>
+        </div>
       </div>
-    </article>
-    <div class="cta-band" data-r>
-      <p class="cta-t">Drawings, photos, and a date are enough to start.</p>
-      <a class="btn" href="#contact">Request a quote</a>
-    </div>
+    </article></div>
+    <p class="cta-link"><a href="#contact">Drawings, photos, and a date are enough to start.</a></p>
   </div>
 </section>
 
 <section class="work" id="work">
-  <div class="work-pin">
-    <div class="wrap work-head" data-r>
-      <div>
+  <div class="work-in">
+    <div class="wrap">
+      <div class="work-head">
         <p class="label">Work</p>
         <h2 class="h2">Selected work</h2>
       </div>
-      <div class="work-meter" aria-hidden="true">
-        <span class="work-count">01 / 03</span>
-        <span class="work-bar"><i></i></span>
-      </div>
-    </div>
-    <div class="work-track" data-r>
-        <article class="card">
-          <div class="ph" data-z><img src="assets/img/model_carrier.jpg" width="660" height="495" alt="1:8 scale model of a grey heavy-load transport robot, with a worker figure in a hard hat and safety vest beside it" loading="lazy" decoding="async"></div>
-          <p class="card-tag">For a robotics company · <span class="nw">K-DEX</span> 2026</p>
-          <h3 class="h3">Heavy-load transport robot and worker, 1:8</h3>
-          <p class="card-text">The client’s robot at 1:8, with a worker figure at the same scale standing beside it.</p>
-        </article>
-        <article class="card">
+      <ol class="stem">
+      <li class="step step-1" data-r>
+        <span class="step-n">01</span>
+        <div class="step-body">
           <div class="ph" data-z><img src="assets/img/robot_housing.jpg" width="900" height="675" alt="Autonomous robot with a black-and-white printed housing and a lidar on top" loading="lazy" decoding="async"></div>
-          <p class="card-tag">For a robotics company · 2026</p>
-          <h3 class="h3">Housing for an autonomous robot</h3>
-          <p class="card-text">The client’s robot, in a shell I designed and made. It leaves the sensors a clear view and comes apart for maintenance.</p>
-        </article>
-        <article class="card">
+          <div class="step-text"><p class="card-tag">For a robotics company · 2026</p><h3 class="h3">Housing for an autonomous robot</h3><p class="card-text">The client’s robot, in a shell I designed and made. It leaves the sensors a clear view and comes apart for maintenance.</p></div>
+        </div>
+      </li>
+      <li class="step step-2" data-r>
+        <span class="step-n">02</span>
+        <div class="step-body">
+          <div class="ph" data-z><img src="assets/img/model_forklift.jpg" width="658" height="370" alt="Yellow 1:8 driverless forklift model on a blue exhibition table" loading="lazy" decoding="async" style="object-position:84% 50%"></div>
+          <div class="step-text"><p class="card-tag">For a robotics company · Robot World 2026</p><h3 class="h3">Driverless forklift at 1:8</h3></div>
+        </div>
+      </li>
+      <li class="step step-3" data-r>
+        <span class="step-n">03</span>
+        <div class="step-body">
+          <div class="ph" data-z><img src="assets/img/model_carrier.jpg" width="750" height="562" alt="1:8 scale model of a grey heavy-load transport robot, with a worker figure in a hard hat and safety vest beside it" loading="lazy" decoding="async"></div>
+          <div class="step-text"><p class="card-tag">For a robotics company · <span class="nw">K-DEX</span> 2026</p><h3 class="h3">Heavy-load transport robot and worker, 1:8</h3><p class="card-text">The client’s robot at 1:8, with a worker figure at the same scale standing beside it.</p></div>
+        </div>
+      </li>
+      </ol>
+      <div class="more">
+        <article class="card" data-r style="--d:0s">
           <div class="ph" data-z><img src="assets/img/arm_rig.jpg" width="720" height="540" alt="Two yellow robot arms clamped to the aluminum frame of the recording booth" loading="lazy" decoding="async"></div>
-          <p class="card-tag">In progress · 2026</p>
+          <div class="card-in"><p class="card-tag">In progress · 2026</p>
           <h3 class="h3">Teaching robot arms by demonstration</h3>
-          <p class="card-text">Move one arm by hand and the other copies it while cameras record: the data a robot learns a task from. The wrists and grippers are my own design.</p>
+          <p class="card-text">Move one arm by hand and the other copies it while cameras record: the data a robot learns a task from. The wrists and grippers are my own design.</p></div>
         </article>
-        <article class="card">
+        <article class="card" data-r style="--d:.06s">
           <div class="ph" data-z><img src="assets/img/arm_tools.jpg" width="1000" height="750" alt="Four swappable arm tools: a three-finger gripper, a pincer gripper, a parallel gripper, and a screwdriver" loading="lazy" decoding="async"></div>
-          <p class="card-tag">Team project · 2025</p>
+          <div class="card-in"><p class="card-tag">Team project · 2025</p>
           <h3 class="h3">Four swappable tools for a 6-axis arm</h3>
-          <p class="card-text">One arm, four tools that swap: three kinds of gripper and a screwdriver, designed and 3D-printed by our team. It won a capstone design award.</p>
+          <p class="card-text">One arm, four tools that swap: three kinds of gripper and a screwdriver, designed and 3D-printed by our team. It won a capstone design award.</p></div>
         </article>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="about" id="about">
   <div class="wrap about-grid">
-    <header class="about-head" data-r>
+    <header class="about-head">
       <p class="label">About</p>
       <h2 class="h2">Gyujeong Song</h2>
     </header>
-    <div class="about-body" data-r style="--d:.12s">
+    <div class="about-body">
       <p class="lead">I’m a researcher at a Physical AI robotics company.</p>
       <p>I set up GGyu Lab to build robots end to end: mechanical design, 3D printing, circuits, and AI.</p>
-      <ul class="records"><li><span class="yr">2026</span><span>Finalist, national robotics competition</span></li><li><span class="yr">2026</span><span>Award, ROS 2 robotics bootcamp</span></li><li><span class="yr">2025</span><span>Honorable mention, Korean Society for Precision Engineering (KSPE) Creative Design Competition — 6-axis arm with a self-designed 50:1 harmonic drive, team lead</span></li><li><span class="yr">2025</span><span>Award, robotics capstone design</span></li></ul>
+      <ul class="records draw"><li style="--i:0"><span class="yr">2026</span><span>Finalist, national robotics competition</span></li><li style="--i:1"><span class="yr">2026</span><span>Award, ROS 2 robotics bootcamp</span></li><li style="--i:2"><span class="yr">2025</span><span>Honorable mention, Korean Society for Precision Engineering (KSPE) Creative Design Competition — 6-axis arm with a self-designed 50:1 harmonic drive, team lead</span></li><li style="--i:3"><span class="yr">2025</span><span>Award, robotics capstone design</span></li></ul>
     </div>
+    <figure class="about-fig" data-r>
+      <div class="ph" data-z><img src="assets/img/lab_room.jpg" width="1600" height="1007" alt="The studio: a CAD desk, shelves with two 3D printers, and a small mobile robot on the floor" loading="lazy" decoding="async"></div>
+    </figure>
   </div>
 </section>
 </main>
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="label" data-r>Contact</p>
-    <h2 class="h-contact" data-r>Collaboration is always welcome.</h2>
-    <div class="contact-row" data-r style="--d:.12s">
+    <p class="label">Contact</p>
+    <h2 class="h-contact">Collaboration is always welcome.</h2>
+    <div class="contact-row">
       <div class="contact-text">
         <p>Need a model for a show, a robot built, or a robotics class? Send drawings or photos and your date, and I’d be glad to put together a quote.</p>
         <p>If you’d simply like to build something together, I’d be glad to hear from you too.</p>
@@ -437,7 +498,7 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
         <p class="contact-small">Prefer email? <a href="mailto:songgyujeong09@gmail.com?subject=GGyu%20Lab%20inquiry">songgyujeong09@gmail.com</a> · <a href="https://www.youtube.com/@GGyu_Lab" rel="noopener">YouTube @GGyu_Lab</a></p>
       </div>
     </div>
-    <form class="qf" id="quote" data-r style="--d:.18s" data-endpoint="" data-email="songgyujeong09@gmail.com"
+    <form class="qf" id="quote" data-endpoint="" data-email="songgyujeong09@gmail.com"
       data-subject="Quote request" data-sending="Sending…" data-ok="Thank you — it&#x27;s in. I&#x27;ll reply to the email you gave." data-mail="Opening your email app with everything filled in — just press send. If nothing opens, write to ">
       <p class="label qf-label">Request a quote</p>
       <fieldset class="qf-purpose">
@@ -478,73 +539,78 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
   var motion=doc.classList.contains('motion');
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 
-  // 나타남: 화면에 들어오면 한 번만
-  if(motion && 'IntersectionObserver' in window){
+  // 나타남(사진 · 카드) · 도면 선 긋기: 화면에 들어오면 한 번만
+  var rs=[].slice.call(document.querySelectorAll('[data-r],.draw'));
+  if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
       {rootMargin:'0px 0px -8% 0px',threshold:0.12});
-    document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)});
+    rs.forEach(function(el){io.observe(el)});
   } else {
-    document.querySelectorAll('[data-r]').forEach(function(el){el.classList.add('in')});
+    rs.forEach(function(el){el.classList.add('in')});
   }
 
-  // 만든 것: 데스크톱에서 세로 스크롤 → 가로 넘김
-  var work=document.querySelector('.work'), track=work.querySelector('.work-track'),
-      cards=track.querySelectorAll('.card'), count=work.querySelector('.work-count'),
-      bar=work.querySelector('.work-bar i'), wide=matchMedia('(min-width: 861px)'), travel=0;
-  function setMeter(p){
-    var n=cards.length, i=Math.round(p*(n-1))+1;
-    count.textContent=('0'+i).slice(-2)+' / '+('0'+n).slice(-2);
-    bar.style.transform='scaleX('+((1+p*(n-1))/n).toFixed(4)+')';
+  // 첫 화면 주석: 잘린 사진(object-fit:cover)에서 그 물건의 실제 위치를 계산해 선을 긋는다
+  var hero=document.querySelector('.hero-full'), annBox=hero.querySelector('.hero-ann'),
+      svg=annBox.querySelector('svg'), anns=[].slice.call(annBox.querySelectorAll('.ann')),
+      him=hero.querySelector('.ph img'), plate=hero.querySelector('.plate');
+  function place(){
+    var W=hero.clientWidth, H=hero.clientHeight, nw=+him.getAttribute('width'), nh=+him.getAttribute('height');
+    var pos=getComputedStyle(him).objectPosition.split(' '), px=parseFloat(pos[0])/100, py=parseFloat(pos[1])/100;
+    var sc=Math.max(W/nw,H/nh), ox=(W-nw*sc)*px, oy=(H-nh*sc)*py;
+    var hr=hero.getBoundingClientRect();
+    var pr=plate.getBoundingClientRect();
+    var pl=pr.left-hr.left-8, pt=pr.top-hr.top-8, prr=pr.right-hr.left+8, pb=pr.bottom-hr.top+8;
+    var inPlate=function(x,y){return x>pl&&x<prr&&y>pt&&y<pb};
+    var out='';
+    anns.forEach(function(el){
+      var pts=el.getAttribute('data-pts').split(';').map(function(p){var c=p.split(',');return [ox+c[0]*sc, oy+c[1]*sc]});
+      var dx=+el.getAttribute('data-dx'), dy=+el.getAttribute('data-dy'), p0=pts[0], ax=p0[0]+dx, ay=p0[1]+dy;
+      el.hidden=false;
+      var w=el.offsetWidth, h=el.offsetHeight, lx=dx<0?ax-w:ax, ly=ay-h/2;
+      var ok=pts.every(function(p){return p[0]>6&&p[0]<W-6&&p[1]>6&&p[1]<H-6&&!inPlate(p[0],p[1])});
+      ok=ok&&lx>4&&lx+w<W-4&&ly>4&&ly+h<H-4&&!inPlate(lx,ly)&&!inPlate(lx+w,ly+h)&&!inPlate(lx,ly+h)&&!inPlate(lx+w,ly);
+      if(!ok){el.hidden=true;return}
+      el.style.left=lx+'px'; el.style.top=ly+'px';
+      out+='<line x1="'+p0[0]+'" y1="'+p0[1]+'" x2="'+ax+'" y2="'+ay+'"/>';
+      pts.slice(1).forEach(function(p){out+='<line x1="'+p0[0]+'" y1="'+p0[1]+'" x2="'+p[0]+'" y2="'+p[1]+'"/>'});
+      pts.forEach(function(p){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5"/>'});
+    });
+    svg.innerHTML=out;
   }
-  function layout(){
-    if(motion && wide.matches){
-      work.classList.add('pinned');
-      var cw=Math.min(innerWidth*0.46, (innerHeight-380)*4/3, 700);
-      work.style.setProperty('--cw', Math.max(380,cw)+'px');
-      var last=cards[cards.length-1], gut=parseFloat(getComputedStyle(track).paddingLeft)||0;
-      travel=Math.max(0, last.offsetLeft+last.offsetWidth+gut-innerWidth);
-      work.style.height=(innerHeight+travel)+'px';
-    } else {
-      work.classList.remove('pinned'); work.style.height=''; track.style.transform=''; travel=0;
-    }
-  }
-  track.addEventListener('scroll',function(){
-    if(work.classList.contains('pinned'))return;
-    var max=track.scrollWidth-track.clientWidth; setMeter(max>0?track.scrollLeft/max:0);
-  },{passive:true});
 
-  // 사진: 스크롤에 맞춰 천천히 확대 · 이동
-  var phs=[].slice.call(document.querySelectorAll('.ph[data-z]'));
-  function frame(){
-    ticking=false;
-    var vh=innerHeight, y=scrollY;
-    nav.classList.toggle('scrolled', y>8);
-    if(work.classList.contains('pinned')){
-      var r=work.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh),0,1);
-      track.style.transform='translate3d('+(-p*travel).toFixed(1)+'px,0,0)';
-      setMeter(p);
-    }
-    if(!motion)return;
-    for(var i=0;i<phs.length;i++){
-      var el=phs[i], b=el.getBoundingClientRect(), im=el.firstElementChild;
-      if(b.bottom<-80||b.top>vh+80||b.right<-80||b.left>innerWidth+80)continue;
-      var s,ty;
-      if(el.getAttribute('data-z')==='hero'){
-        var q=clamp(y/vh,0,1); s=1+0.05*q; ty=q*1.8;
-      } else {
-        var q2=clamp((vh-b.top)/(vh+b.height),0,1); s=1.07-0.04*q2; ty=(0.5-q2)*2.4;
-      }
-      im.style.transform='translate3d(0,'+ty.toFixed(2)+'%,0) scale('+s.toFixed(4)+')';
-    }
+  // 사진 시차: 3~4% 만, 목표를 12% 씩 따라가다 멈추면 rAF 를 끊는다
+  var phs=motion?[].slice.call(document.querySelectorAll('.ph[data-z]')):[], raf=0;
+  function targets(){
+    var vh=innerHeight;
+    phs.forEach(function(el){
+      var b=el.getBoundingClientRect();
+      if(b.bottom<-80||b.top>vh+80)return;
+      var q=clamp((vh-b.top)/(vh+b.height),0,1);
+      el._t=(0.5-q)*7;
+      if(el._c===undefined)el._c=el._t;
+    });
   }
-  var ticking=false;
-  function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
-  addEventListener('scroll',req,{passive:true});
-  addEventListener('resize',function(){layout();req()});
-  if(wide.addEventListener)wide.addEventListener('change',function(){layout();req()});
-  layout(); frame();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout();req()});
+  function step(){
+    raf=0; var busy=false;
+    phs.forEach(function(el){
+      if(el._t===undefined)return;
+      var d=el._t-el._c;
+      if(Math.abs(d)>0.01){el._c+=d*0.12;busy=true}else el._c=el._t;
+      el.firstElementChild.style.transform='translate3d(0,'+el._c.toFixed(3)+'%,0) scale(1.08)';
+    });
+    if(busy)raf=requestAnimationFrame(step);
+  }
+  function onScroll(){
+    nav.classList.toggle('scrolled', scrollY>8);
+    if(!phs.length)return;
+    targets(); if(!raf)raf=requestAnimationFrame(step);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){place();onScroll()});
+  place(); onScroll();
+  him.addEventListener('load',place);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place();onScroll()});
 })();
 
 // 견적 폼 (12-19 GGY-24)
@@ -558,7 +624,7 @@ html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko
     d.website=f.elements.website.value;d.agree=f.elements.agree.checked;d.lang=document.documentElement.lang;d.t=Date.now()-t0;return d}
   function mail(d){var body=KEYS.filter(function(k){return d[k]}).map(function(k){return label(k)+': '+(k==='message'?'\n':'')+d[k]}).join('\n');
     return 'mailto:'+D.email+'?subject='+encodeURIComponent(D.subject+' — '+d.purpose+' — '+d.name)+'&body='+encodeURIComponent(body)}
-  function say(s,ok,withMail){note.textContent=s;if(withMail){var a=document.createElement('a');a.href='mailto:'+D.email;a.textContent=D.email;note.appendChild(a)}note.className='qf-note'+(ok?' ok':'')}
+  function say(s,ok,withMail){note.textContent=s;if(withMail){var a=document.createElement('a');a.href='mailto:'+D.email;a.textContent=D.email;note.appendChild(a)}note.className='qf-note'+(ok?' ok':'');void note.offsetWidth;note.classList.add('show')}
   function viaMail(d){say(D.mail,0,1);location.href=mail(d)}
   f.addEventListener('submit',function(e){
     e.preventDefault();var d=data();if(d.website)return;
