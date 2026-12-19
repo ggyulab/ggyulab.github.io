@@ -7,13 +7,17 @@
 <!-- 12-19 검색 노출: 사이트가 영어라 한글 「뀨랩」이 0번 → 제목 · 설명 · 바닥에 넣음. 구글 서치 콘솔 확인 코드는 대표가 12-19 줌 -->
 <meta name="google-site-verification" content="e3a4PPkFLyt6Atp7zEUpdjfO8A8oLjmzg2L7hDql0mM">
 <link rel="canonical" href="https://ggyulab.github.io/">
+<link rel="alternate" hreflang="en" href="https://ggyulab.github.io/">
+<link rel="alternate" hreflang="ko" href="https://ggyulab.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://ggyulab.github.io/">
 <!-- 12-19 대표: "한글 · 영어 · 한영 오타에도 검색되게". 다른 이름은 구글 공식 「사이트 이름」 구조화 데이터(alternateName)로.
      keywords 의 rbfoq = 영어 자판으로 친 「뀨랩」. 구글은 keywords 를 안 씀(2009 공식 블로그), 네이버 · 다음 효과는 미검증 -->
 <meta name="keywords" content="뀨랩, GGyu Lab, GGyuLab, ggyulab, 뀨 랩, rbfoq, 전시용 축소 모형, 전시 모형 제작, 로봇 제작, 로봇 교육">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GGyu Lab","alternateName":["뀨랩","GGyuLab","ggyulab"],"url":"https://ggyulab.github.io/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GGyu Lab","alternateName":["뀨랩","GGyuLab","ggyulab"],"url":"https://ggyulab.github.io/","inLanguage":["en","ko"]}</script>
 <meta name="description" content="뀨랩(GGyu Lab) — 전시용 축소 모형 · 로봇 설계 제작 · 로봇 교육. A small studio in Korea that designs and builds exhibition scale models and robots, and teaches robotics on real robots.">
 <meta property="og:title" content="GGyu Lab (뀨랩)">
 <meta property="og:url" content="https://ggyulab.github.io/">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://ggyulab.github.io/assets/img/model_carrier.jpg">
 <meta property="og:description" content="A small studio in Korea that designs and builds exhibition scale models and robots, and teaches robotics on real robots.">
 <meta property="og:type" content="website">
@@ -80,6 +84,16 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
 .nav-links{display:flex;gap:36px}
 .nav-links a{text-decoration:none;font-size:15px;color:var(--ink-2);transition:color .3s}
 .nav-links a:hover{color:var(--ink)}
+.nav-end{display:flex;align-items:center;gap:18px}
+.lang{display:flex;align-items:center;font:500 13px/1 var(--sans)}
+.lang a{padding:7px 6px;text-decoration:none;color:var(--ink-3);transition:color .3s}
+.lang a+a{border-left:1px solid var(--line)}
+.lang a:hover,.lang a[aria-current]{color:var(--ink)}
+.lang a[aria-current]{font-weight:600}
+/* 12-19 한국어판: 한글은 Pretendard, 단어 중간에서 줄이 끊기지 않게 */
+html[lang=ko]{--serif:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;--sans:'Instrument Sans','Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
+html[lang=ko] .label,html[lang=ko] .svc-sub,html[lang=ko] .card-tag,html[lang=ko] .svc-list dt{letter-spacing:.06em}
 
 /* hero */
 .hero{padding-top:var(--nav)}
@@ -192,6 +206,7 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
   .nav-links{display:none}
   .logo img{height:18px}
   .btn-sm{padding:10px 14px;font-size:13.5px}
+  .nav-end{gap:8px}.lang{font-size:12.5px}.lang a{padding:7px 5px}
   .svc-row,.about-grid,.contact-row{display:block}
   .hero-row{display:block}.hero-full{height:calc(88svh - var(--nav))}.hero-full .ph img{object-position:38% 50%}
   .hero-full::after{background:linear-gradient(180deg,rgba(23,40,42,0) 10%,rgba(23,40,42,.62) 38%,rgba(23,40,42,.93) 100%)}
@@ -233,7 +248,10 @@ figcaption{margin-top:12px;font-size:13.5px;line-height:1.5;color:var(--ink-3);m
     <nav class="nav-links" aria-label="Sections">
       <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
     </nav>
-    <a class="btn btn-sm" href="#contact">Request a quote</a>
+    <div class="nav-end">
+      <div class="lang" role="group" aria-label="Language · 언어"><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="ko/" hreflang="ko" lang="ko">한국어</a></div>
+      <a class="btn btn-sm" href="#contact">Request a quote</a>
+    </div>
   </div>
 </header>
 
